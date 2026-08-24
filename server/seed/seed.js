@@ -45,7 +45,7 @@ for (const d of research.deadlines) {
 addListing({
   kind: 'event', title: 'MSc IEM Welcome & Ecosystem Kick-off', organiser: 'MSc IEM programme team',
   category: 'IEM events', type_tags: ['founder networking'],
-  description: 'Meet the programme team, the Entrepreneur-in-Residence and your cohort, and get a tour of the IEM entrepreneurship ecosystem. [Placeholder date — programme team to confirm.]',
+  description: 'Meet the programme team, the Entrepreneur-in-Residence and your cohort, and get a tour of the IEM entrepreneurship ecosystem. [Placeholder date, programme team to confirm.]',
   date_start: '2026-09-28', time_start: '10:00', venue: 'Imperial Business School', area: 'South Kensington',
   online_or_hybrid: 'In person', cost: 'Free', registration_link: 'https://www.imperial.ac.uk/business-school/',
   confidence: 1
@@ -53,7 +53,7 @@ addListing({
 addListing({
   kind: 'event', title: 'IEM Weekend Hackathon', organiser: 'MSc IEM programme team',
   category: 'IEM events', type_tags: ['hackathon', 'pitch event'],
-  description: 'Form a team on Friday night, find product-market fit over the weekend, pitch to judges on Sunday. Mentors and coaches on the floor throughout. [Placeholder date — programme team to confirm.]',
+  description: 'Form a team on Friday night, find product-market fit over the weekend, pitch to judges on Sunday. Mentors and coaches on the floor throughout. [Placeholder date, programme team to confirm.]',
   date_start: '2026-11-20', time_start: '18:00', venue: 'Imperial Business School', area: 'South Kensington',
   online_or_hybrid: 'In person', cost: 'Free', registration_link: 'https://www.imperial.ac.uk/business-school/',
   confidence: 1

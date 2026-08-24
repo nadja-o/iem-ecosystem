@@ -16,7 +16,7 @@ const SCHEMA_HINT = `Return ONLY a JSON array (no prose). Each element:
  "deadline_date": "YYYY-MM-DD"|null, "programme_dates": str, "remote_allowed": bool|null, "eligibility": str,
  "extraction_confidence": 0..1  // your certainty the fields are correct
 }
-Only include items genuinely relevant to startup founders / aspiring founders (hackathons, founder networking, pitch events, VC panels, accelerators, workshops, startup socials). Skip career fairs and unrelated academic seminars. Events must be in London or London-based hybrid; deadlines may be international if remote participation is allowed. Never invent dates or links — use null and lower confidence instead.`
+Only include items genuinely relevant to startup founders / aspiring founders (hackathons, founder networking, pitch events, VC panels, accelerators, workshops, startup socials). Skip career fairs and unrelated academic seminars. Events must be in London or London-based hybrid; deadlines may be international if remote participation is allowed. Never invent dates or links. Use null and lower confidence instead.`
 
 export async function aiExtract(text, context = '') {
   const key = process.env.ANTHROPIC_API_KEY

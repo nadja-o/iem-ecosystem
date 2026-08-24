@@ -1,5 +1,34 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { api, CATEGORIES, TYPE_TAGS, fmtDate, fmtDateFull, daysUntil } from '../api.js'
+
+function MultiSelect({ label, options, selected, onToggle, onClear }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  useEffect(() => {
+    const handler = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [])
+  const summary = selected.length === 0 ? `${label}: All` : `${label}: ${selected.length} selected`
+  return (
+    <div className="ms" ref={ref}>
+      <button type="button" className="ms-toggle" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        <span>{summary}</span><span className="ms-caret" aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="ms-panel" role="listbox" aria-label={label}>
+          {options.map(o => (
+            <label key={o} className="ms-option">
+              <input type="checkbox" checked={selected.includes(o)} onChange={() => onToggle(o)} />
+              <span>{o}</span>
+            </label>
+          ))}
+          {selected.length > 0 && <button type="button" className="ms-clear" onClick={onClear}>Clear selection</button>}
+        </div>
+      )}
+    </div>
+  )
+}
 
 function Card({ l }) {
   const isDeadline = l.kind === 'deadline'
@@ -19,7 +48,7 @@ function Card({ l }) {
       <div className="meta">
         {isDeadline
           ? <span>⏳ <b>{l.deadline_date ? `Apply by ${fmtDateFull(l.deadline_date)}` : 'Rolling / always open'}</b></span>
-          : <span>📅 <b>{fmtDateFull(l.date_start)}</b>{l.time_start ? ` · ${l.time_start}${l.time_end ? `–${l.time_end}` : ''}` : ''}</span>}
+          : <span>📅 <b>{fmtDateFull(l.date_start)}</b>{l.time_start ? ` · ${l.time_start}${l.time_end ? ` to ${l.time_end}` : ''}` : ''}</span>}
         {isDeadline
           ? <span>{l.remote_allowed ? '🌍 Remote allowed' : '📍 In person'}{l.programme_dates ? ` · ${l.programme_dates.slice(0, 60)}${l.programme_dates.length > 60 ? '…' : ''}` : ''}</span>
           : <span>📍 {l.online_or_hybrid === 'Online' ? 'Online' : `${l.venue || 'London'}${l.area ? `, ${l.area}` : ''}${l.online_or_hybrid === 'Hybrid' ? ' · Hybrid' : ''}`}</span>}
@@ -37,7 +66,7 @@ function Card({ l }) {
         </a>
       </div>
       <div className="muted" style={{ fontSize: '.7rem' }}>
-        {l.organiser && <>By {l.organiser} · </>}source: {l.source}{l.source === 'auto-scraped' ? ' (auto-listed — check details with the organiser)' : ''}
+        {l.organiser && <>By {l.organiser} · </>}source: {l.source}{l.source === 'auto-scraped' ? ' (auto-listed, check details with the organiser)' : ''}
       </div>
     </article>
   )
@@ -93,19 +122,15 @@ export default function Listings({ tab }) {
           <select value={cost} onChange={e => setCost(e.target.value)} aria-label="Cost"><option>All</option><option>Free</option><option>Paid</option></select>
           {tab === 'events' && <select value={format} onChange={e => setFormat(e.target.value)} aria-label="Format"><option>All</option><option>In person</option><option>Online / Hybrid</option></select>}
           {tab === 'events' && <select value={area} onChange={e => setArea(e.target.value)} aria-label="London area">{areas.map(a => <option key={a}>{a}</option>)}</select>}
+          <MultiSelect label="Type" options={TYPE_TAGS} selected={types} onToggle={toggleType} onClear={() => setTypes([])} />
           <input type="date" value={from} onChange={e => setFrom(e.target.value)} aria-label="From date" />
           <input type="date" value={to} onChange={e => setTo(e.target.value)} aria-label="To date" />
-        </div>
-        <div className="chip-row" role="group" aria-label="Event type filters">
-          {TYPE_TAGS.filter(t => t !== 'industry-specific: other').map(t => (
-            <button key={t} className={`chip ${types.includes(t) ? 'on' : ''}`} onClick={() => toggleType(t)}>{t}</button>
-          ))}
         </div>
       </div>
 
       {err && <div className="error">Couldn't load listings: {err}</div>}
       {data && <p className="count">{filtered.length} upcoming {tab === 'events' ? (filtered.length === 1 ? 'event' : 'events') : (filtered.length === 1 ? 'opportunity' : 'opportunities')} · sorted by {tab === 'events' ? 'date' : 'deadline'} · past items expire automatically</p>}
-      {data && filtered.length === 0 && <div className="empty">Nothing matches those filters — try widening them, or <a href="/submit">submit an event</a>.</div>}
+      {data && filtered.length === 0 && <div className="empty">Nothing matches those filters. Try widening them, or <a href="/submit">submit an event</a>.</div>}
       <div className="cards">
         {filtered.map(l => <Card key={l.id} l={l} />)}
       </div>

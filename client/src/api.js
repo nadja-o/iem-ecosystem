@@ -33,10 +33,8 @@ export const api = {
 
 export const CATEGORIES = ['IEM events', 'Imperial events', 'London ecosystem', 'Programmes and deadlines']
 export const TYPE_TAGS = [
-  'hackathon', 'founder networking', 'pub night or social', 'pitch event',
-  'VC or investor panel', 'accelerator or Demo Day', 'fireside chat', 'workshop',
-  'industry-specific: climate tech', 'industry-specific: fintech', 'industry-specific: healthtech',
-  'industry-specific: other', 'other'
+  'hackathon', 'networking', 'pub night or social', 'pitch event',
+  'panel event', 'demo day', 'fireside chat', 'workshop', 'other'
 ]
 
 export const fmtDate = iso => iso ? new Date(iso + (iso.length === 10 ? 'T12:00' : '')).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : ''

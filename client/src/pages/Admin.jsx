@@ -32,7 +32,7 @@ function ListingForm({ initial, onSave, saveLabel = 'Save' }) {
       {f.kind === 'event' ? (
         <div className="grid2">
           <label className="f">Date *<input type="date" value={f.date_start} onChange={e => set('date_start', e.target.value)} /></label>
-          <label className="f">Start – end time
+          <label className="f">Start to end time
             <span style={{ display: 'flex', gap: 6 }}>
               <input type="time" value={f.time_start || ''} onChange={e => set('time_start', e.target.value)} />
               <input type="time" value={f.time_end || ''} onChange={e => set('time_end', e.target.value)} />
@@ -181,8 +181,8 @@ function Import({ reload }) {
               <tbody>
                 {preview.preview.map(p => (
                   <tr key={p.row}>
-                    <td>{p.row}</td><td>{p.listing.title || '—'}</td>
-                    <td>{p.listing.date_start || p.listing.deadline_date || '—'}</td>
+                    <td>{p.row}</td><td>{p.listing.title || '-'}</td>
+                    <td>{p.listing.date_start || p.listing.deadline_date || '-'}</td>
                     <td>{p.duplicate ? <span className="badge pending">duplicate of "{p.duplicate}"</span> : p.ok ? <span className="badge">ok</span> : <span className="badge hidden-b">{p.errors.join('; ')}</span>}</td>
                   </tr>
                 ))}
@@ -273,7 +273,7 @@ function Sources() {
           <table className="data">
             <thead><tr><th>When</th><th>Source</th><th>Found</th><th>Published</th><th>Queued</th><th>Error</th></tr></thead>
             <tbody>
-              {health.runs.length === 0 && <tr><td colSpan="6" className="muted">No runs yet — press "Run scrape now".</td></tr>}
+              {health.runs.length === 0 && <tr><td colSpan="6" className="muted">No runs yet. Press "Run scrape now".</td></tr>}
               {health.runs.map(r => <tr key={r.id}><td className="muted">{r.ts}</td><td>{r.source_name}</td><td>{r.found}</td><td>{r.added}</td><td>{r.queued}</td><td className="muted">{r.error || ''}</td></tr>)}
             </tbody>
           </table>

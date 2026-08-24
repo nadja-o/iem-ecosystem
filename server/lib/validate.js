@@ -1,10 +1,29 @@
 const CATEGORIES = ['IEM events', 'Imperial events', 'London ecosystem', 'Programmes and deadlines']
 export const TYPE_TAGS = [
-  'hackathon', 'founder networking', 'pub night or social', 'pitch event',
-  'VC or investor panel', 'accelerator or Demo Day', 'fireside chat', 'workshop',
-  'industry-specific: climate tech', 'industry-specific: fintech', 'industry-specific: healthtech',
-  'industry-specific: other', 'other'
+  'hackathon', 'networking', 'pub night or social', 'pitch event',
+  'panel event', 'demo day', 'fireside chat', 'workshop', 'other'
 ]
+
+// Map older or alternative tag names onto the current set so seed data,
+// CSV imports, and the scraper keep sensible tags instead of being dropped.
+const TAG_ALIASES = {
+  'founder networking': 'networking',
+  'vc or investor panel': 'panel event',
+  'investor panel': 'panel event',
+  'vc panel': 'panel event',
+  'accelerator or demo day': 'demo day',
+  'accelerator': 'demo day',
+  'demo day': 'demo day',
+  'industry-specific: climate tech': 'other',
+  'industry-specific: fintech': 'other',
+  'industry-specific: healthtech': 'other',
+  'industry-specific: other': 'other'
+}
+const normalizeTag = t => {
+  const s = String(t || '').trim()
+  const mapped = TAG_ALIASES[s.toLowerCase()] || s
+  return TYPE_TAGS.includes(mapped) ? mapped : null
+}
 
 export const isUrl = u => { try { const x = new URL(u); return x.protocol === 'http:' || x.protocol === 'https:' } catch { return false } }
 export const isDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(Date.parse(d))
@@ -34,11 +53,10 @@ export function validateListing(raw) {
     if (hasDeadline) { l.rolling = 0 }
     else { l.deadline_date = null; l.rolling = 1 }
   }
-  if (Array.isArray(l.type_tags)) {
-    l.type_tags = l.type_tags.filter(t => TYPE_TAGS.includes(t))
-  } else if (typeof l.type_tags === 'string') {
-    l.type_tags = l.type_tags.split(/[;|]/).map(t => t.trim()).filter(t => TYPE_TAGS.includes(t))
-  } else l.type_tags = []
+  const rawTags = Array.isArray(l.type_tags)
+    ? l.type_tags
+    : (typeof l.type_tags === 'string' ? l.type_tags.split(/[;|]/) : [])
+  l.type_tags = [...new Set(rawTags.map(normalizeTag).filter(Boolean))]
   if (l.type_tags.length === 0) l.type_tags = ['other']
   return { ok: errors.length === 0, errors, listing: l }
 }

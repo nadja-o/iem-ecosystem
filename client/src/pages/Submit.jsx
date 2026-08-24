@@ -24,8 +24,8 @@ export default function Submit() {
   if (done) return (
     <main className="wrap">
       <div className="panel">
-        <h2>Thanks — pending review ✓</h2>
-        <p>Your listing has been sent to the IEM team. It will appear on the site once approved. Nothing is auto-published.</p>
+        <h2>Thanks, pending review ✓</h2>
+        <p>Your listing has been sent to the IEM Ecosystem team. It will appear on the site once approved. Nothing is auto-published.</p>
         <a className="btn" href="/">Back to events</a>
       </div>
     </main>
@@ -35,7 +35,7 @@ export default function Submit() {
     <main className="wrap" style={{ maxWidth: 720 }}>
       <div className="panel">
         <h1>Submit an event</h1>
-        <p className="muted">Running something for founders or aspiring founders in London? Add it here — the IEM team reviews every submission before it's published.</p>
+        <p className="muted">Running something for founders or aspiring founders in London? Add it here. The IEM Ecosystem team reviews every submission before it's published.</p>
         <form onSubmit={submit}>
           <label className="f">Event title *<input required value={f.title} onChange={e => set('title', e.target.value)} /></label>
           <div className="grid2">
@@ -60,11 +60,11 @@ export default function Submit() {
             </label>
             <label className="f">Cost<input value={f.cost} onChange={e => set('cost', e.target.value)} placeholder="Free, or Paid £10" /></label>
           </div>
-          <label className="f">Short description (1–3 sentences) *<textarea required rows="3" value={f.description} onChange={e => set('description', e.target.value)} /></label>
+          <label className="f">Short description (1 to 3 sentences) *<textarea required rows="3" value={f.description} onChange={e => set('description', e.target.value)} /></label>
           <label className="f">Registration link * <span className="muted">(the organiser's own sign-up page)</span>
             <input required type="url" value={f.registration_link} onChange={e => set('registration_link', e.target.value)} placeholder="https://…" />
           </label>
-          <label className="f">Your email * <span className="muted">(never shown publicly — only for questions about this listing)</span>
+          <label className="f">Your email * <span className="muted">(never shown publicly, only for questions about this listing)</span>
             <input required type="email" value={f.submitter_email} onChange={e => set('submitter_email', e.target.value)} />
           </label>
           {err && <div className="error" style={{ marginBottom: 10 }}>{err}</div>}

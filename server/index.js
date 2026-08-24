@@ -28,7 +28,7 @@ app.use('/api/submissions', (req, res, next) => {
   const k = req.ip
   const nowT = Date.now()
   const arr = (hits.get(k) || []).filter(t => nowT - t < 3600_000)
-  if (arr.length >= 10) return res.status(429).json({ error: 'Too many submissions — try again later.' })
+  if (arr.length >= 10) return res.status(429).json({ error: 'Too many submissions. Try again later.' })
   arr.push(nowT); hits.set(k, arr)
   next()
 })
@@ -38,8 +38,17 @@ app.use('/api', router)
 // serve the built client
 const dist = join(__dirname, '..', 'client', 'dist')
 if (existsSync(dist)) {
-  app.use(express.static(dist))
-  app.get('*', (req, res) => res.sendFile(join(dist, 'index.html')))
+  // Cache hashed assets, but never cache HTML so the SPA fallback is always fresh
+  // (prevents a stale 404 or old page being served for routes like /admin).
+  app.use(express.static(dist, {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.html')) res.set('Cache-Control', 'no-store')
+    }
+  }))
+  app.get('*', (req, res) => {
+    res.set('Cache-Control', 'no-store')
+    res.sendFile(join(dist, 'index.html'))
+  })
 }
 
 // daily expiry + scrape
