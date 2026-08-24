@@ -1,0 +1,23 @@
+{
+  "name": "iem-ecosystem",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IEM Ecosystem — London startup events & application deadlines for aspiring founders",
+  "type": "module",
+  "scripts": {
+    "build": "cd client && npm install --no-audit --no-fund && npm run build",
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "seed": "node server/seed/seed.js",
+    "scrape": "node server/scraper/run-once.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.62.1"
+  }
+}
