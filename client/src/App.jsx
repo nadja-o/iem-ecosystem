@@ -36,6 +36,7 @@ export default function App() {
       </Routes>
       <footer className="site-footer">
         <p className="disclaimer">Listings here are a guide only. Always confirm the dates, deadlines, and details on the organiser's own page before you rely on them or apply. IEM Ecosystem cannot be held responsible for errors, last-minute changes, or missed deadlines.</p>
+        <p className="disclaimer">Unless a listing is clearly marked as an IEM or Imperial event, the events shown here are run by third parties and are not organised, endorsed, or checked by IEM or Imperial College London. It is your responsibility to verify each event's details and organiser, and to look after your own safety when attending.</p>
         IEM Ecosystem · curated for the MSc IEM community · <Link to="/submit">submit an event</Link> · <Link to="/admin">admin</Link>
       </footer>
     </>

@@ -119,9 +119,7 @@ export default function Listings({ tab }) {
           <select value={cat} onChange={e => setCat(e.target.value)} aria-label="Category">
             <option>All</option>{CATEGORIES.map(c => <option key={c}>{c}</option>)}
           </select>
-          <select value={cost} onChange={e => setCost(e.target.value)} aria-label="Cost"><option>All</option><option>Free</option><option>Paid</option></select>
           {tab === 'events' && <select value={format} onChange={e => setFormat(e.target.value)} aria-label="Format"><option>All</option><option>In person</option><option>Online / Hybrid</option></select>}
-          {tab === 'events' && <select value={area} onChange={e => setArea(e.target.value)} aria-label="London area">{areas.map(a => <option key={a}>{a}</option>)}</select>}
           <MultiSelect label="Type" options={TYPE_TAGS} selected={types} onToggle={toggleType} onClear={() => setTypes([])} />
           <input type="date" value={from} onChange={e => setFrom(e.target.value)} aria-label="From date" />
           <input type="date" value={to} onChange={e => setTo(e.target.value)} aria-label="To date" />
